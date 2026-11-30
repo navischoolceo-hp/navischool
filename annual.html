@@ -833,13 +833,28 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidd
 
 
 
-  <script src="./js/nv-popup.js?v=e235e121" defer></script>
-<script>(function(){var R=/#nvfp=(-?[\d.]+),(-?[\d.]+)(?:,([\d.]+))?/;
-function fit(el){if(el.__nvfp)return;var s=el.tagName==='IMG'?(el.getAttribute('src')||''):(el.style&&el.style.backgroundImage)||'';var m=s.match(R);if(!m)return;el.__nvfp=1;var x=m[1]+'%',y=m[2]+'%',z=+(m[3]||1);
-if(el.tagName==='IMG'){el.style.objectFit='cover';el.style.objectPosition=x+' '+y;if(z>1){el.style.transform=(el.style.transform?el.style.transform+' ':'')+'scale('+z+')';el.style.transformOrigin=x+' '+y;var p=el.parentElement;if(p&&getComputedStyle(p).overflow==='visible')p.style.overflow='hidden'}}
-else{el.style.backgroundPosition=x+' '+y;if(z>1)el.style.backgroundSize=(z*100)+'% auto'}}
-function scan(r){(r.querySelectorAll?r:document).querySelectorAll('img[src*="#nvfp="],[style*="nvfp="]').forEach(fit)}
-scan(document);if('MutationObserver' in window)new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes'){m.target.__nvfp=0;fit(m.target)}else m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches&&n.matches('img[src*="#nvfp="],[style*="nvfp="]'))fit(n);scan(n)}})})}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','style']})})();</script></body>
+  <script src="./js/nv-popup.js?v=f82c45b5" defer></script>
+<script>(function(){var MQ=window.matchMedia?matchMedia('(max-width:767px)'):{matches:innerWidth<768};
+function P(s){var t=String(s||'').match(/#nvfp=[^#"'\s)]*/);if(!t)return null;t=t[0];var R=/(-?[\d.]+),(-?[\d.]+)(?:,([\d.]+))?/;
+function f(m){return m?{x:m[1],y:m[2],z:+(m[3]||1)}:null}var pc=f(t.match(new RegExp('#nvfp='+R.source))),mo=f(t.match(new RegExp(';m='+R.source))),mi=t.match(/;mi=([^;]+)/);
+try{mi=mi?decodeURIComponent(mi[1]):''}catch(e){mi=''}return{pc:pc||{x:50,y:50,z:1},mo:mo,mi:mi}}
+var L=[];
+function ap(el){var d=el.__nv;if(!d)return;var m=MQ.matches,f=(m&&d.p.mo)||d.p.pc,x=f.x+'%',y=f.y+'%';
+if(d.img){var want=m&&d.p.mi?d.p.mi:d.src;if(el.getAttribute('src')!==want){d.busy=1;el.setAttribute('src',want);d.busy=0}
+el.style.objectFit='cover';el.style.objectPosition=x+' '+y;el.style.transform=(d.tf?d.tf+' ':'')+(f.z>1?'scale('+f.z+')':'');el.style.transformOrigin=x+' '+y;
+if(f.z>1){var pa=el.parentElement;if(pa&&getComputedStyle(pa).overflow==='visible')pa.style.overflow='hidden'}}
+else{el.style.backgroundImage=m&&d.p.mi?'url("'+d.p.mi.replace(/"/g,'%22')+'")':d.bg;el.style.backgroundPosition=x+' '+y;el.style.backgroundSize=f.z>1?'cover':'';
+if(f.z>1){el.style.backgroundSize=(f.z*100)+'% auto';var r=el.getBoundingClientRect();if(r.width&&r.height&&r.width/r.height<1)el.style.backgroundSize='auto '+(f.z*100)+'%'}}}
+function fit(el){if(el.__nv&&el.__nv.busy)return;var img=el.tagName==='IMG';
+var s=img?el.getAttribute('src')||'':(el.style.backgroundImage||getComputedStyle(el).backgroundImage||'');
+if(s.indexOf('nvfp=')<0)return;var p=P(s);if(!p)return;if(!el.__nv)L.push(el);
+el.__nv={p:p,img:img,src:img?s:'',bg:img?'':s,tf:el.__nv?el.__nv.tf:(el.style.transform||'')};ap(el)}
+function scan(r){var a=(r.querySelectorAll?r:document).querySelectorAll('img[src*="nvfp="],[style*="nvfp="]');for(var i=0;i<a.length;i++)fit(a[i])}
+function scanBg(){var a=document.querySelectorAll('body *');for(var i=0;i<a.length;i++){var e=a[i];if(e.__nv||e.tagName==='IMG')continue;var b=getComputedStyle(e).backgroundImage;if(b&&b.indexOf('nvfp=')>-1)fit(e)}}
+scan(document);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){scan(document);scanBg()});else scanBg();
+addEventListener('load',function(){scanBg();setTimeout(scanBg,1200)});
+var ch=function(){for(var i=0;i<L.length;i++)ap(L[i])};if(MQ.addEventListener)MQ.addEventListener('change',ch);else if(MQ.addListener)MQ.addListener(ch);
+if('MutationObserver' in window)new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes'){var e=m.target;if(e.__nv&&(e.__nv.busy||!e.__nv.img))return;if(e.tagName==='IMG'&&e.__nv&&e.getAttribute('src')===((MQ.matches&&e.__nv.p.mi)||e.__nv.src))return;if(e.tagName==='IMG'||String(e.getAttribute('style')||'').indexOf('nvfp=')>-1)fit(e)}else m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches&&n.matches('img[src*="nvfp="],[style*="nvfp="]'))fit(n);scan(n)}})})}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','style']})})();</script></body>
   <script src="./js/jquery-1.11.0.min.js"></script>
   <script src="./js/validation1.js"> </script>
   <script src="./js/main.js"> </script>
