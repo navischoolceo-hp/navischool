@@ -74,6 +74,7 @@ var raf=0;W.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFra
 var toast=root.querySelector('.nv-toast');function show(t){if(!toast)return;toast.textContent=t;toast.classList.add('is-on');setTimeout(function(){toast.classList.remove('is-on')},1800)}
 root.querySelectorAll('.nv-copy').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy')||'';function fb(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';root.appendChild(ta);ta.select();try{document.execCommand('copy');show('문장이 복사되었습니다')}catch(e){show('길게 눌러 직접 복사해주세요')}root.removeChild(ta)}if(navigator.clipboard&&W.isSecureContext)navigator.clipboard.writeText(t).then(function(){show('문장이 복사되었습니다')},fb);else fb()})})})();</script>
   <div id="footer_template"></div>
+<script src="./js/nv-popup.js?v=3cdf56e2" defer></script>
 <script>(function(){var R=/#nvfp=(-?[\d.]+),(-?[\d.]+)(?:,([\d.]+))?/;
 function fit(el){if(el.__nvfp)return;var s=el.tagName==='IMG'?(el.getAttribute('src')||''):(el.style&&el.style.backgroundImage)||'';var m=s.match(R);if(!m)return;el.__nvfp=1;var x=m[1]+'%',y=m[2]+'%',z=+(m[3]||1);
 if(el.tagName==='IMG'){el.style.objectFit='cover';el.style.objectPosition=x+' '+y;if(z>1){el.style.transform=(el.style.transform?el.style.transform+' ':'')+'scale('+z+')';el.style.transformOrigin=x+' '+y;var p=el.parentElement;if(p&&getComputedStyle(p).overflow==='visible')p.style.overflow='hidden'}}
