@@ -69,7 +69,7 @@ var raf=0;W.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFra
 var toast=root.querySelector('.nv-toast');function show(t){if(!toast)return;toast.textContent=t;toast.classList.add('is-on');setTimeout(function(){toast.classList.remove('is-on')},1800)}
 root.querySelectorAll('.nv-copy').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy')||'';function fb(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';root.appendChild(ta);ta.select();try{document.execCommand('copy');show('문장이 복사되었습니다')}catch(e){show('길게 눌러 직접 복사해주세요')}root.removeChild(ta)}if(navigator.clipboard&&W.isSecureContext)navigator.clipboard.writeText(t).then(function(){show('문장이 복사되었습니다')},fb);else fb()})})})();</script>
   <div id="footer_template"></div>
-<script src="./js/nv-popup.js?v=1bedb80a" defer></script>
+<script src="./js/nv-popup.js?v=99c9888e" defer></script>
 <script>(function(){var MQ=window.matchMedia?matchMedia('(max-width:767px)'):{matches:innerWidth<768};
 function P(s){var t=String(s||'').match(/#nvfp=[^#"'\s)]*/);if(!t)return null;t=t[0];var R=/(-?[\d.]+),(-?[\d.]+)(?:,([\d.]+))?/;
 function f(m){return m?{x:m[1],y:m[2],z:+(m[3]||1)}:null}var pc=f(t.match(new RegExp('#nvfp='+R.source))),mo=f(t.match(new RegExp(';m='+R.source))),mi=t.match(/;mi=([^;]+)/);
