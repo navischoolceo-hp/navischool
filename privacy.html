@@ -1098,7 +1098,12 @@
 
 
 
-  </body>
+  <script>(function(){var R=/#nvfp=(-?[\d.]+),(-?[\d.]+)(?:,([\d.]+))?/;
+function fit(el){if(el.__nvfp)return;var s=el.tagName==='IMG'?(el.getAttribute('src')||''):(el.style&&el.style.backgroundImage)||'';var m=s.match(R);if(!m)return;el.__nvfp=1;var x=m[1]+'%',y=m[2]+'%',z=+(m[3]||1);
+if(el.tagName==='IMG'){el.style.objectFit='cover';el.style.objectPosition=x+' '+y;if(z>1){el.style.transform=(el.style.transform?el.style.transform+' ':'')+'scale('+z+')';el.style.transformOrigin=x+' '+y;var p=el.parentElement;if(p&&getComputedStyle(p).overflow==='visible')p.style.overflow='hidden'}}
+else{el.style.backgroundPosition=x+' '+y;if(z>1)el.style.backgroundSize=(z*100)+'% auto'}}
+function scan(r){(r.querySelectorAll?r:document).querySelectorAll('img[src*="#nvfp="],[style*="nvfp="]').forEach(fit)}
+scan(document);if('MutationObserver' in window)new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes'){m.target.__nvfp=0;fit(m.target)}else m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches&&n.matches('img[src*="#nvfp="],[style*="nvfp="]'))fit(n);scan(n)}})})}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','style']})})();</script></body>
   <script src="./js/jquery-1.11.0.min.js"></script>
   <script src="./js/validation1.js"> </script>
   <script src="./js/main.js"> </script>
