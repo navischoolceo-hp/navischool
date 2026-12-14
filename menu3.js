@@ -1,5 +1,5 @@
-/*! HTU CMS site 29ba945d */
-window.HTU_SITE_VERSION = '29ba945d';
+/*! HTU CMS site 438e4fb9 */
+window.HTU_SITE_VERSION = '438e4fb9';
 // ./menu3.js — HTU 헤더 메뉴 (HTU CMS 연동판)
 // 메뉴 · 로고는 관리자 > 헤더 메뉴 에서 수정합니다.
 // 관리자에 연결되지 않으면 아래 DEFAULT 메뉴로 표시됩니다.
@@ -452,8 +452,8 @@ window.HTU_SITE_VERSION = '29ba945d';
   var scriptsP = null;
   function ensureScripts() {
     if (!scriptsP) {
-      scriptsP = (endpoint() ? Promise.resolve() : loadScript('./js/htu-cms-config.js?v=f9b0d8c5'))
-        .then(function () { return window.HTU_I18N ? null : loadScript('./js/htu-i18n.js?v=f9b0d8c5'); })
+      scriptsP = (endpoint() ? Promise.resolve() : loadScript('./js/htu-cms-config.js?v=57c459f1'))
+        .then(function () { return window.HTU_I18N ? null : loadScript('./js/htu-i18n.js?v=57c459f1'); })
         .then(function () { return endpoint(); });
     }
     return scriptsP;
