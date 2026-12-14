@@ -70,7 +70,7 @@ var raf=0;W.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFra
 var toast=root.querySelector('.nv-toast');function show(t){if(!toast)return;toast.textContent=t;toast.classList.add('is-on');setTimeout(function(){toast.classList.remove('is-on')},1800)}
 root.querySelectorAll('.nv-copy').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy')||'';function fb(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';root.appendChild(ta);ta.select();try{document.execCommand('copy');show('문장이 복사되었습니다')}catch(e){show('길게 눌러 직접 복사해주세요')}root.removeChild(ta)}if(navigator.clipboard&&W.isSecureContext)navigator.clipboard.writeText(t).then(function(){show('문장이 복사되었습니다')},fb);else fb()})})})();</script>
   <div id="footer_template"></div>
-<script src="./js/nv-popup.js?v=99c9888e" defer></script>
+<script src="./js/nv-popup.js?v=d0356d10" defer></script>
 <script>(function(){var MQ=window.matchMedia?matchMedia('(max-width:767px)'):{matches:innerWidth<768};
 function P(s){var t=String(s||'').match(/#nvfp=[^#"'\s)]*/);if(!t)return null;t=t[0];var R=/(-?[\d.]+),(-?[\d.]+)(?:,([\d.]+))?/;
 function f(m){return m?{x:m[1],y:m[2],z:+(m[3]||1)}:null}var pc=f(t.match(new RegExp('#nvfp='+R.source))),mo=f(t.match(new RegExp(';m='+R.source))),mi=t.match(/;mi=([^;]+)/);
@@ -82,7 +82,7 @@ el.style.objectFit='cover';el.style.objectPosition=x+' '+y;el.style.transform=(d
 if(f.z>1){var pa=el.parentElement;if(pa&&getComputedStyle(pa).overflow==='visible')pa.style.overflow='hidden'}}
 else{el.style.backgroundImage=m&&d.p.mi?'url("'+d.p.mi.replace(/"/g,'%22')+'")':d.bg;el.style.backgroundPosition=x+' '+y;el.style.backgroundSize=f.z>1?'cover':'';
 if(f.z>1){el.style.backgroundSize=(f.z*100)+'% auto';var r=el.getBoundingClientRect();if(r.width&&r.height&&r.width/r.height<1)el.style.backgroundSize='auto '+(f.z*100)+'%'}}}
-function fit(el){if(el.__nv&&el.__nv.busy)return;var img=el.tagName==='IMG';
+function fit(el){if(el.__nv&&el.__nv.busy)return;if(el.closest&&el.closest('#nvPop'))return;var img=el.tagName==='IMG';
 var s=img?el.getAttribute('src')||'':(el.style.backgroundImage||getComputedStyle(el).backgroundImage||'');
 if(s.indexOf('nvfp=')<0)return;var p=P(s);if(!p)return;if(!el.__nv)L.push(el);
 el.__nv={p:p,img:img,src:img?s:'',bg:img?'':s,tf:el.__nv?el.__nv.tf:(el.style.transform||'')};ap(el)}
