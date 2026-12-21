@@ -1,4 +1,12 @@
+<<<<<<< Updated upstream
 /*! HTU CMS site d265d961 */
+=======
+<<<<<<< HEAD
+/*! HTU CMS site e9bb7492 */
+=======
+/*! HTU CMS site d265d961 */
+>>>>>>> 3c095eed537dfa5832b9e3e46b5301ec49908673
+>>>>>>> Stashed changes
 // ./js/footer.js — HTU 푸터 (HTU CMS 연동판)
 // 회사 정보 · 푸터 메뉴 · 패밀리 사이트 · SNS · 정책 링크는 관리자 > 푸터 · 관련 사이트 에서 수정합니다.
 (function () {

@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 #main-slider-root .main-slider-section1.navi-intro {
   height: auto;
   min-height: 0;
@@ -43,3 +44,98 @@
   .navi-journey-grid { grid-template-columns: 1fr; gap: 12px; }
   .navi-journey-card { padding: 18px; }
 }
+=======
+<<<<<<< HEAD
+#main-slider-root .main-slider-section1.navi-intro {
+  height: auto;
+  min-height: 0;
+  padding: clamp(72px, 11vw, 148px) 24px;
+}
+.navi-intro-inner { width: min(100%, 48rem); text-align: center; }
+#nwHero .content .eyebrow, #nwHero .content .title {
+  opacity: 1;
+  transform: none;
+  animation: none;
+  color: #fff;
+  text-shadow: 0 2px 5px #18261e, 0 1px 18px #18261e;
+}
+#nwHero .content.text-in :is(.eyebrow, .title) { animation: none; }
+#main-slider-root .navi-intro dd { line-height: 1.75; overflow-wrap: anywhere; }
+.navi-journey {
+  position: relative;
+  z-index: 2;
+  background: #f6f5ef;
+  color: #23352a;
+  padding: clamp(48px, 8vw, 100px) max(24px, calc((100% - 1080px) / 2));
+  scroll-margin-top: 88px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.navi-journey h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.3; margin: 0 0 12px; }
+.navi-journey p { line-height: 1.65; margin: 0; }
+.navi-journey-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin: 24px 0; }
+.navi-journey-card {
+  display: flex; flex-direction: column; gap: 8px; padding: 22px;
+  background: #fff; border: 1px solid #cbd2c6; border-radius: 12px;
+  color: inherit; text-decoration: none;
+}
+.navi-journey-card strong { font-size: 1.18rem; line-height: 1.4; color: #284d35; }
+.navi-journey-link { display: inline-flex; min-height: 44px; align-items: center; color: #284d35; text-decoration: underline; text-underline-offset: 4px; }
+.navi-intro .navi-journey-link { margin-top: 20px; }
+.navi-journey-card:hover { border-color: #42694b; }
+.navi-journey-card:focus-visible, .navi-journey-link:focus-visible { outline: 3px solid #42694b; outline-offset: 4px; }
+.navi-program-note { margin-top: 18px; line-height: 1.65; color: var(--ink, #23352a); }
+.navi-program-more { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.navi-sr-heading { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 700px) {
+  .navi-journey-grid { grid-template-columns: 1fr; gap: 12px; }
+  .navi-journey-card { padding: 18px; }
+}
+=======
+#main-slider-root .main-slider-section1.navi-intro {
+  height: auto;
+  min-height: 0;
+  padding: clamp(72px, 11vw, 148px) 24px;
+}
+.navi-intro-inner { width: min(100%, 48rem); text-align: center; }
+#nwHero .content .eyebrow, #nwHero .content .title {
+  opacity: 1;
+  transform: none;
+  animation: none;
+  color: #fff;
+  text-shadow: 0 2px 5px #18261e, 0 1px 18px #18261e;
+}
+#nwHero .content.text-in :is(.eyebrow, .title) { animation: none; }
+#main-slider-root .navi-intro dd { line-height: 1.75; overflow-wrap: anywhere; }
+.navi-journey {
+  position: relative;
+  z-index: 2;
+  background: #f6f5ef;
+  color: #23352a;
+  padding: clamp(48px, 8vw, 100px) max(24px, calc((100% - 1080px) / 2));
+  scroll-margin-top: 88px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.navi-journey h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.3; margin: 0 0 12px; }
+.navi-journey p { line-height: 1.65; margin: 0; }
+.navi-journey-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin: 24px 0; }
+.navi-journey-card {
+  display: flex; flex-direction: column; gap: 8px; padding: 22px;
+  background: #fff; border: 1px solid #cbd2c6; border-radius: 12px;
+  color: inherit; text-decoration: none;
+}
+.navi-journey-card strong { font-size: 1.18rem; line-height: 1.4; color: #284d35; }
+.navi-journey-link { display: inline-flex; min-height: 44px; align-items: center; color: #284d35; text-decoration: underline; text-underline-offset: 4px; }
+.navi-intro .navi-journey-link { margin-top: 20px; }
+.navi-journey-card:hover { border-color: #42694b; }
+.navi-journey-card:focus-visible, .navi-journey-link:focus-visible { outline: 3px solid #42694b; outline-offset: 4px; }
+.navi-program-note { margin-top: 18px; line-height: 1.65; color: var(--ink, #23352a); }
+.navi-program-more { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.navi-sr-heading { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 700px) {
+  .navi-journey-grid { grid-template-columns: 1fr; gap: 12px; }
+  .navi-journey-card { padding: 18px; }
+}
+>>>>>>> 3c095eed537dfa5832b9e3e46b5301ec49908673
+>>>>>>> Stashed changes
