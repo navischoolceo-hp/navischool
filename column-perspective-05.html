@@ -153,8 +153,7 @@ addEventListener('load',function(){scanBg();setTimeout(scanBg,1200)});
 var ch=function(){for(var i=0;i<L.length;i++)ap(L[i])};if(MQ.addEventListener)MQ.addEventListener('change',ch);else if(MQ.addListener)MQ.addListener(ch);
 
 
-if('MutationObserver' in window)new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes'){var e=m.target;if(e.__nv&&(e.__nv.busy||!e.__nv.img))return;if(e.tagName==='IMG'&&e.__nv&&e.getAttribute('src')===((MQ.matches&&e.__nv.p.mi)||e.__nv.src))return;if(e.tagName==='IMG'||String(e.getAttribute('style')||'').indexOf('nvfp=')>-1)fit(e)}else m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches&&n.matches('img[src*="nvfp="],[style*="nvfp="]'))fit(n);scan(n)}})})}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','style']})})();</script><script src="./js/nv-quick.js?v=e7ca6bda" defer></script>
-</body>
+if('MutationObserver' in window)new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes'){var e=m.target;if(e.__nv&&(e.__nv.busy||!e.__nv.img))return;if(e.tagName==='IMG'&&e.__nv&&e.getAttribute('src')===((MQ.matches&&e.__nv.p.mi)||e.__nv.src))return;if(e.tagName==='IMG'||String(e.getAttribute('style')||'').indexOf('nvfp=')>-1)fit(e)}else m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches&&n.matches('img[src*="nvfp="],[style*="nvfp="]'))fit(n);scan(n)}})})}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','style']})})();</script></body>
 <script src="./js/jquery-1.11.0.min.js"></script>
 <script src="./js/validation1.js"> </script>
 <script src="./js/main.js"> </script>
