@@ -68,7 +68,7 @@
 <link href="./css/style.css" rel="stylesheet" type="text/css"/>
 <style id="nvCustomTheme">body{background:#fafbf6!important}#nvBoard,#nvProg,#nvCal,#nvRev,#nvHist{background:#fafbf6!important}</style></link><style data-three-buttons="v6">#nwHero .nv-classic-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px}#nwHero .nv-classic-actions .cta{margin:0;min-height:50px;min-width:240px;justify-content:center}#nwHero .nv-classic-actions .cta-i{display:none}#nwHero .nv-classic-actions .is-glass{--cta-bg:rgba(0,0,0,.18);--cta-fg:#fff;--cta-bd:rgba(255,255,255,.85);--cta-hbg:rgba(0,0,0,.32);--cta-hfg:#fff}@media(max-width:750px){#nwHero .nv-classic-actions{flex-direction:column;gap:10px;margin-top:24px}#nwHero .nv-classic-actions .cta{min-width:260px;max-width:calc(100vw - 48px)}}</style>
 <style>#nwHero .eyebrow{white-space:pre-line;line-height:1.7}#bookshelf-gallery .nv-column-order{position:absolute;left:10px;top:10px;z-index:8;padding:6px 11px;background:#203629;color:#fff;font-size:15px;font-weight:700;line-height:1.4;border-radius:3px;pointer-events:none;font-variant-numeric:tabular-nums}</style>
-<style data-static-vertical-buttons="v6.1">#nwHero .nv-classic-actions{display:flex!important;flex-direction:column!important;align-items:center;justify-content:center;gap:10px}#nwHero .nv-classic-actions .cta{width:280px;max-width:calc(100vw - 48px);min-height:50px;margin:0}</style><style data-release="v7">#nvPop,.pp-layer{display:none!important}#nwHero .nv-classic-actions{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:10px;align-items:center}#nwHero .nv-classic-actions .cta{min-height:48px;max-width:100%;width:310px;margin:0}#nwHero .nv-classic-actions .cta-i{display:none}#nwHero .nv-classic-actions .cta-t{white-space:normal}#nwHero .nv-classic-actions .cta{font-size:16px}@media(max-width:600px){#nwHero .nv-classic-actions{margin-top:18px}#nwHero .nv-classic-actions .cta{min-height:44px;width:290px;font-size:15px}#nwHero .headline{font-size:clamp(26px,7vw,42px)!important}}</style><script src="./assets/navi-release/experience.js"></script><style data-button-fix=""> #nwHero .nv-classic-actions .cta{display:flex;align-items:center;justify-content:center;text-decoration:none;color:#fff;background:rgba(12,22,21,.65);border:1px solid rgba(255,255,255,.65);border-radius:3px;padding:11px 15px;font-weight:600;line-height:1.4;box-sizing:border-box}#nwHero .nv-classic-actions .cta:first-child{background:#d9c49b;color:#242016;border-color:#d9c49b}#nwHero .nv-classic-actions .cta:focus-visible{outline:3px solid #fff;outline-offset:4px}</style><link href="./assets/navi-release/brand-programs.css" rel="stylesheet"/></head>
+<style data-static-vertical-buttons="v6.1">#nwHero .nv-classic-actions{display:flex!important;flex-direction:column!important;align-items:center;justify-content:center;gap:10px}#nwHero .nv-classic-actions .cta{width:280px;max-width:calc(100vw - 48px);min-height:50px;margin:0}</style><style data-release="v7">#nwHero .nv-classic-actions{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:10px;align-items:center}#nwHero .nv-classic-actions .cta{min-height:48px;max-width:100%;width:310px;margin:0}#nwHero .nv-classic-actions .cta-i{display:none}#nwHero .nv-classic-actions .cta-t{white-space:normal}#nwHero .nv-classic-actions .cta{font-size:16px}@media(max-width:600px){#nwHero .nv-classic-actions{margin-top:18px}#nwHero .nv-classic-actions .cta{min-height:44px;width:290px;font-size:15px}#nwHero .headline{font-size:clamp(26px,7vw,42px)!important}}</style><script src="./assets/navi-release/experience.js"></script><style data-button-fix=""> #nwHero .nv-classic-actions .cta{display:flex;align-items:center;justify-content:center;text-decoration:none;color:#fff;background:rgba(12,22,21,.65);border:1px solid rgba(255,255,255,.65);border-radius:3px;padding:11px 15px;font-weight:600;line-height:1.4;box-sizing:border-box}#nwHero .nv-classic-actions .cta:first-child{background:#d9c49b;color:#242016;border-color:#d9c49b}#nwHero .nv-classic-actions .cta:focus-visible{outline:3px solid #fff;outline-offset:4px}</style><link href="./assets/navi-release/brand-programs.css" rel="stylesheet"/></head>
 <body>
 <!-- 헤더 메뉴: 관리자 > 메뉴 구성 에서 수정 (js/tp-menu.js 가 data/site-menu.json 으로 그립니다) -->
 <div id="menu_navi"></div>
@@ -6916,7 +6916,37 @@ function scanBg(){var a=document.querySelectorAll('body *');for(var i=0;i<a.leng
 scan(document);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){scan(document);scanBg()});else scanBg();
 addEventListener('load',function(){scanBg();setTimeout(scanBg,1200)});
 var ch=function(){for(var i=0;i<L.length;i++)ap(L[i])};if(MQ.addEventListener)MQ.addEventListener('change',ch);else if(MQ.addListener)MQ.addListener(ch);
-if('MutationObserver' in window)new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes'){var e=m.target;if(e.__nv&&(e.__nv.busy||!e.__nv.img))return;if(e.tagName==='IMG'&&e.__nv&&e.getAttribute('src')===((MQ.matches&&e.__nv.p.mi)||e.__nv.src))return;if(e.tagName==='IMG'||String(e.getAttribute('style')||'').indexOf('nvfp=')>-1)fit(e)}else m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches&&n.matches('img[src*="nvfp="],[style*="nvfp="]'))fit(n);scan(n)}})})}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','style']})})();</script><a aria-label="바로 문의하기 · 나비스쿨 카카오톡 공식 채널, 새 창" class="nv-kakao-contact" href="https://pf.kakao.com/_KnXwj" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" focusable="false" height="24" viewbox="0 0 24 24" width="24"><path d="M12 3C6.48 3 2 6.36 2 10.5c0 2.66 1.85 5 4.64 6.32L5.5 21l4.76-3.12c.57.08 1.15.12 1.74.12 5.52 0 10-3.36 10-7.5S17.52 3 12 3Z" fill="#fee500"></path></svg><span>바로 문의하기<small>카카오톡</small></span></a></body>
+if('MutationObserver' in window)new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes'){var e=m.target;if(e.__nv&&(e.__nv.busy||!e.__nv.img))return;if(e.tagName==='IMG'&&e.__nv&&e.getAttribute('src')===((MQ.matches&&e.__nv.p.mi)||e.__nv.src))return;if(e.tagName==='IMG'||String(e.getAttribute('style')||'').indexOf('nvfp=')>-1)fit(e)}else m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches&&n.matches('img[src*="nvfp="],[style*="nvfp="]'))fit(n);scan(n)}})})}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','style']})})();</script><a aria-label="바로 문의하기 · 나비스쿨 카카오톡 공식 채널, 새 창" class="nv-kakao-contact" href="https://pf.kakao.com/_KnXwj" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" focusable="false" height="24" viewbox="0 0 24 24" width="24"><path d="M12 3C6.48 3 2 6.36 2 10.5c0 2.66 1.85 5 4.64 6.32L5.5 21l4.76-3.12c.57.08 1.15.12 1.74.12 5.52 0 10-3.36 10-7.5S17.52 3 12 3Z" fill="#fee500"></path></svg><span>바로 문의하기<small>카카오톡</small></span></a><!-- 스크롤 잠김 안전장치 (2026-12-21) : 화면을 덮은 창이 없는데 페이지 스크롤이 잠겨 있으면 풀어 줍니다 -->
+<script>
+(function(){
+  if(window.__nvScrollGuard)return;window.__nvScrollGuard=1;
+  var d=document,H=d.documentElement;
+  function vis(e){if(!e)return false;var s=getComputedStyle(e);return s.display!=='none'&&s.visibility!=='hidden'&&+s.opacity>0.05&&e.getClientRects().length>0}
+  function covered(){
+    var w=innerWidth,h=innerHeight,pts=[[w/2,h/2],[w/2,h*.3],[w*.3,h/2]];
+    for(var i=0;i<pts.length;i++){
+      for(var e=d.elementFromPoint(pts[i][0],pts[i][1]);e&&e!==d.body&&e!==H;e=e.parentElement){
+        var cs=getComputedStyle(e);
+        if(cs.position==='fixed'){var r=e.getBoundingClientRect();if(r.width>=w*.5&&r.height>=h*.4&&vis(e))return true;break}
+      }
+    }
+    return false;
+  }
+  function locked(){var B=d.body;return H.style.overflow==='hidden'||H.style.overflowY==='hidden'||(B&&(B.style.overflow==='hidden'||B.style.overflowY==='hidden'))}
+  function fix(){
+    if(!locked()||covered())return;
+    var B=d.body;['overflow','overflowY'].forEach(function(k){if(H.style[k]==='hidden')H.style[k]='';if(B&&B.style[k]==='hidden')B.style[k]=''});
+  }
+  var t=0;function later(){clearTimeout(t);t=setTimeout(fix,400)}
+  addEventListener('wheel',fix,{passive:true});
+  addEventListener('touchmove',fix,{passive:true});
+  addEventListener('keydown',function(e){if(/^(ArrowDown|PageDown| |End)$/.test(e.key))fix()});
+  addEventListener('load',later);
+  if(window.MutationObserver){var mo=new MutationObserver(later);mo.observe(H,{attributes:true,attributeFilter:['style']});d.addEventListener('DOMContentLoaded',function(){mo.observe(d.body,{attributes:true,attributeFilter:['style']})})}
+  [800,2000,4000].forEach(function(ms){setTimeout(fix,ms)});
+})();
+</script>
+</body>
 <script src="./js/jquery-1.11.0.min.js"></script>
 <script src="./js/validation1.js"> </script>
 <script src="./js/main.js"> </script>

@@ -8,9 +8,16 @@ htuglobal.com 원본 디자인(헤더 · 푸터 · 메인 섹션 · 서브 페�
 - `img/navi/` — 자동 생성 자리 이미지 · 이름 로고 · 칼럼 카드
 - 도메인 연결: Settings → Pages → Custom domain
 
+## V11 (2026-12-21) 퀵 버튼 · 간편신청
+- 모든 페이지(404 제외) 오른쪽 아래 QUICK · 간편신청 · TOP — `js/nv-quick.js`
+- QUICK: 카카오톡(나비스쿨 공식 채널) · 네이버 카페. 회사소개서는 관리자 > 퀵 버튼 · 간편신청 설정에서 파일을 넣으면 나옵니다.
+- 간편신청 접수: 관리자에서 발행하면 접수 주소가 자동으로 들어갑니다.
+  사이트 파일만 먼저 올릴 때는 `js/nv-quick.js` 맨 위 `NV_LEAD_API` 의 url · key 에
+  Supabase Project URL 과 anon(public) 키를 넣으세요. (DB v25 SQL 을 먼저 실행해야 합니다)
 
-## V10 (2026-12-21) 세부 페이지 톤앤매너 정리
-- 메뉴 · 푸터가 없던 8개 페이지를 사이트 공통 틀(메인 메뉴 → 상단 비주얼 · 위치 표시 → 본문 → 푸터)로: program-p-booksalon, program-p-lifechanger, explore, meta-insight, perspective, choice, self, programs-review
-- program-p-insight: 아래 신청 메뉴만 메인 톤(흰 바탕 · 골드 버튼)으로
-- 새 파일: assets/navi-tone/rel.css (페이지 원본 스타일, #nvRel 안으로 범위 제한 · 팔레트 정리), assets/navi-tone/tone.css (메인 톤)
-- 그 밖의 파일은 V9 그대로
+## V12 (2026-12-21) 메인 페이지 스크롤 막힘 수정
+- 원인: 메인 팝업(미라클 인사이트)이 열리며 페이지 스크롤을 잠그는데, V9 공개 스타일(`#nvPop,.pp-layer{display:none!important}`)이
+  팝업을 화면에서 숨겨 닫기 버튼 없이 잠금만 남았습니다.
+- 수정: ① 팝업을 숨기던 규칙 제거 (팝업 · 닫기 · 오늘 하루 보지 않기 정상 동작)
+        ② 팝업은 화면에 실제로 보일 때만 스크롤을 잠그고, 숨겨지면 바로 풀도록 (js/nv-popup.js · 관리자 lib/navi/popup.js)
+        ③ 안전장치: 화면을 덮은 창(팝업 · 메뉴 · 신청 창)이 없는데 스크롤이 잠겨 있으면 휠 · 터치 · 키보드로 내릴 때 풀어 줌 (js/nv-quick.js)
