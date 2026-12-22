@@ -14,9 +14,9 @@
 
   // ③ 자가 점검 (explore.html 의 세 이야기 순서: 관점·선택·나다움)
   const checks = [
-    ['같은 문제로 다짐했다가 다시 돌아온 적이 여러 번 있다', '방법은 이미 많이 아는데 몸이 잘 따라주지 않는다', '비슷한 사람, 비슷한 상황에서 늘 같은 반응이 나온다'],
-    ['두 가지 안을 오래 비교했지만 어느 쪽도 내키지 않는다', '정하고 나서도 다른 쪽이 계속 마음에 남는다', '무엇을 기준으로 골라야 할지 말로 설명하기 어렵다'],
-    ['해야 할 일은 해내는데 끝나면 허전하다', '남이 좋다고 한 목표를 따라온 것 같다', '언제 가장 나다웠는지 떠올리기 어렵다'],
+    ['같은 문제로 다짐했다가 다시 돌아온 적이 여러 번 있다', '방법은 이미 많이 아는데 행동이 잘 따라주지 않는다', '비슷한 사람, 비슷한 상황에서 늘 같은 반응이 나온다'],
+    ['눈앞의 두 갈래 길 말고는 다른 길이 떠오르지 않는다', '늘 해오던 방식 안에서만 고르고 있다는 생각이 든다', '다르게 보면 내가 미처 생각하지 못한 선택이 있을 것 같다'],
+    ['예전의 방식과 모습 그대로는 더 나아가기 어렵다고 느낀다', '새롭게 본 것과 새롭게 고른 것을 내 삶으로 만들고 싶다', '지금까지의 나를 넘어 새로운 나로 다시 시작하고 싶다'],
   ];
   if (file === 'explore.html') {
     document.querySelectorAll('#nv-question-stories .nv-question-story').forEach((d, i) => {
@@ -37,8 +37,8 @@
   if (file === 'programs-review.html') {
     add(el('<section class="nvj" id="nvDecide" aria-label="과정 결정"><div class="nvj-in"><h2>이제, 지금의 질문 하나를 고르세요.</h2><p>세 과정을 차례로 들을 필요는 없습니다. 지금 가장 가까운 문장에서 시작하면 됩니다.</p><ul>'
       + '<li><strong>왜 같은 선택이 반복될까?</strong><p>무의식 인사이트 코칭 · 1:1 · 2시간 1회</p><a class="gold" href="./program-p-insight.html">조건 확인하고 지원하기</a></li>'
-      + '<li><strong>책을 내 선택으로 잇고 싶다</strong><p>책추남 북살롱 · 4개월 한 시즌 · 월 1회</p><a class="gold" href="./program-p-booksalon.html">조건 확인하고 문의하기</a></li>'
-      + '<li><strong>삶의 기준을 다시 세우고 싶다</strong><p>라이프 체인저 코칭 · 7회 + 인사이트 1회</p><a class="gold" href="./program-p-lifechanger.html">조건 확인하고 문의하기</a></li>'
+      + '<li><strong>미처 생각하지 못한 선택은 없을까?</strong><p>책추남 북살롱 · 4개월 한 시즌 · 월 1회</p><a class="gold" href="./program-p-booksalon.html">조건 확인하고 문의하기</a></li>'
+      + '<li><strong>새로운 나로 다시 태어나고 싶다</strong><p>라이프 체인저 코칭 · 7회 + 인사이트 1회</p><a class="gold" href="./program-p-lifechanger.html">조건 확인하고 문의하기</a></li>'
       + '</ul><p style="margin:22px 0 10px">아직 정하기 어렵다면, 무료 오리엔테이션에서 먼저 들어보세요.</p><div class="nvj-links"><a href="./program-p-orientation.html">무료 오리엔테이션 보기</a></div></div></section>'));
   }
 
