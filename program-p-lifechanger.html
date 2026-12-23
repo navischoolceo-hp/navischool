@@ -915,7 +915,10 @@ if('MutationObserver' in window)new MutationObserver(function(ms){ms.forEach(fun
 var t=document.getElementById('outcomes')||document.getElementById('experience');
 function top(){return t?t.getBoundingClientRect().top+window.pageYOffset:document.documentElement.scrollHeight*0.45}
 function on(){d.classList.toggle('is-on',window.pageYOffset+window.innerHeight*0.5>top())}
-window.addEventListener('scroll',on,{passive:true});window.addEventListener('resize',on);on();})();</script>
+window.addEventListener('scroll',on,{passive:true});window.addEventListener('resize',on);on();
+/* ④ 하단 고정 바 높이만큼 본문 아래 여백 — 마지막 글이 바에 가리지 않게 (2026-12-23) */
+function space(){var cs=getComputedStyle(d),B=document.body;if(cs.display==='none'){B.style.removeProperty('padding-bottom');document.documentElement.style.removeProperty('scroll-padding-bottom');return}var v=Math.ceil(d.getBoundingClientRect().height+(parseFloat(cs.bottom)||0)+16);B.style.setProperty('padding-bottom','calc('+v+'px + env(safe-area-inset-bottom,0px))','important');document.documentElement.style.setProperty('scroll-padding-bottom',v+'px')}
+space();window.addEventListener('resize',space);window.addEventListener('load',space);})();</script>
 </body>
   <script src="./js/jquery-1.11.0.min.js"></script>
   <script src="./js/validation1.js"> </script>
