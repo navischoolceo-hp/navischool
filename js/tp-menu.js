@@ -374,7 +374,7 @@ requestAnimationFrame(function() {alignDropdownColumns();dropdown.classList.remo
 
 
   /* =======================================================================
-     6. 마운트 (메뉴만 — 간편신청 플로팅은 사용하지 않음)
+     6. 마운트 (메뉴만 — 연락 요청 플로팅은 사용하지 않음)
      ======================================================================= */
   function mountTpMenu() {
     var mount = document.getElementById('menu_navi');
