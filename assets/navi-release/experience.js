@@ -43,6 +43,20 @@
   +'<a class="fa" href="'+new URL('./greeting.html',origin).href+'">책추남 이야기 전체 읽기 <span aria-hidden="true">→</span></a></div></div>';
   hero.after(s);
  }
+ // v12-4: 홈에 참여자의 말(프로그램 랜딩에 이미 실린 익명 발췌 그대로). 제목·안내 문구는 초안.
+ // shortcut: 인용 3건을 여기 직접 적음 — 랜딩의 후기를 바꾸면 여기도 같이 고칠 것.
+ function voices(){
+  if(!document.getElementById('nwHero')||document.getElementById('nvVoices'))return;
+  const at=document.getElementById('partner-logo-slider-section')||document.querySelector('.partner-logo-slider-section');if(!at)return;
+  const u=f=>new URL('./'+f,origin).href;
+  const q=[['관점 변화 · 무의식 인사이트 코칭','제 안에 있었던 걸, 오늘 처음 알았습니다. 이제까지 저 자신을 돌본 적이 없었다는 걸, 오늘 확실하게 깨닫고 갑니다.','인사이트 코칭 참여자','program-p-insight.html'],['선택 변화 · 책추남 북살롱','저렇게도 생각할 수 있구나! 저렇게 표현할 수 있구나!','북살롱 참여자','program-p-booksalon.html'],['나다움 변화 · 라이프 체인저 코칭','언제부터인가 회의를 하는데 제 말을 전과 다른 말투로 자신감 있게 말하고 있더라고요.','라이프 체인저 코칭 참여자','program-p-lifechanger.html']];
+  const s=document.createElement('section');s.id='nvVoices';s.setAttribute('aria-label','참여자의 말');
+  s.innerHTML='<style>#nvVoices{background:#fff;color:#171717;padding:clamp(56px,8vw,104px) 20px;font-family:Pretendard,"Noto Sans KR",sans-serif;word-break:keep-all}#nvVoices .vw{max-width:1040px;margin:0 auto}#nvVoices .vk{margin:0 0 14px;color:#8a6d33;font-size:14px;font-weight:600;letter-spacing:.08em}#nvVoices h2{margin:0 0 36px;font-weight:700;font-size:clamp(24px,3vw,36px);line-height:1.4;letter-spacing:-.02em}#nvVoices ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;border-top:1px solid #e6e3d9}#nvVoices li{padding:28px 28px 28px 0;border-bottom:1px solid #e6e3d9;display:flex;flex-direction:column;gap:16px}#nvVoices li small{font-size:13px;font-weight:600;color:#6e6e6e}#nvVoices blockquote{margin:0;flex:1;font-size:clamp(17px,1.3vw,19px);line-height:1.8;color:#171717}#nvVoices cite{font-style:normal;font-size:14px;color:#6e6e6e}#nvVoices a{color:#171717;font-weight:600;text-underline-offset:5px}#nvVoices a:focus-visible{outline:3px solid #171717;outline-offset:3px}#nvVoices .vn{margin:24px 0 0;font-size:14px;line-height:1.8;color:#6e6e6e}</style>'
+  +'<div class="vw"><p class="vk">참여자의 말</p><h2>먼저 걸어 본 분들이 남긴 기록입니다.</h2><ul>'
+  +q.map(v=>'<li><small>'+v[0]+'</small><blockquote>'+v[1]+'</blockquote><cite>— '+v[2]+' · 참여 기록 · 익명</cite><a href="'+u(v[3])+'">이 과정 살펴보기 <span aria-hidden="true">→</span></a></li>').join('')
+  +'</ul><p class="vn">참여 기록에서 발췌했습니다. 개인의 경험이며 동일한 결과를 보장하지 않습니다. <a href="'+u('reviews.html')+'">후기 모두 보기 <span aria-hidden="true">→</span></a></p></div>';
+  at.before(s);
+ }
  function luxe(){
   if(!document.getElementById('nwHero'))return;
   if(!document.getElementById('nvLuxe')){
@@ -61,7 +75,7 @@
    });
   });
  }
- function scan(){scheduled=false;buttons();founder();luxe();numbers();
+ function scan(){scheduled=false;buttons();founder();voices();luxe();numbers();
   if(document.getElementById("nwHero")&&!document.querySelector(".nv-kakao-contact"))document.body.insertAdjacentHTML("beforeend","<a class=\"nv-kakao-contact\" href=\"https://pf.kakao.com/_KnXwj\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"바로 문의하기 · 나비스쿨 카카오톡 공식 채널, 새 창\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#fee500\" d=\"M12 3C6.48 3 2 6.36 2 10.5c0 2.66 1.85 5 4.64 6.32L5.5 21l4.76-3.12c.57.08 1.15.12 1.74.12 5.52 0 10-3.36 10-7.5S17.52 3 12 3Z\"/></svg><span>바로 문의하기<small>카카오톡</small></span></a>");
   document.querySelectorAll('a[href]').forEach(a=>{let value=a.getAttribute('href');if(value==='#'&&['오픈 채팅방','뉴스레터','나비스쿨 굿즈샵'].includes(a.textContent.trim())){a.removeAttribute('href');a.hidden=true;a.style.setProperty('display','none','important');a.setAttribute('aria-hidden','true');return;}const next=route(value);if(next!==value)a.setAttribute('href',next);
    if(a.textContent.trim()==='나비출판'&&value==='#')a.href='https://www.aladin.co.kr/search/wsearchresult.aspx?BranchType=1&PublisherSearch=%EB%82%98%EB%B9%84%EC%8A%A4%EC%BF%A8%40407384';
