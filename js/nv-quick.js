@@ -6,6 +6,8 @@ window.NV_LEAD_API = window.NV_LEAD_API || { url: '', key: '' };
 (function(){var go=function(){(function (C, CSS, I) {
   if (window.__nvQuick) return; window.__nvQuick = 1;
   var d = document, F = C.form;
+  /* 접수 연결(api)이 없으면 '연락 요청'을 띄우지 않음 — 적어도 보낸 줄 아는 일이 없게. 관리자에서 연결되면 자동으로 다시 보임 */
+  var LEAD_OK = !!(C.api || (window.NV_LEAD_API && window.NV_LEAD_API.url && window.NV_LEAD_API.key));
   var hasKakao = C.links.some(function (x) { return x.icon === 'kakao'; });
   var st = d.createElement('style'); st.setAttribute('data-nv', 'quick'); st.textContent = CSS + (hasKakao ? '.nv-kakao-contact{display:none!important}' : ''); d.head.appendChild(st);
   function el(tag, cls, html) { var e = d.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
@@ -32,7 +34,7 @@ window.NV_LEAD_API = window.NV_LEAD_API || { url: '', key: '' };
   d.addEventListener('click', function (e) { if (root.classList.contains('is-open') && !root.contains(e.target)) close(); });
 
   var ab = null;
-  if (F.cats.length) {
+  if (F.cats.length && LEAD_OK) {
     ab = el('button', 'nq-btn nq-apply', I.pen + '<span>' + esc(C.apply) + '</span>'); ab.type = 'button'; ab.setAttribute('aria-haspopup', 'dialog');
     ab.addEventListener('click', function () { close(); showForm(''); });
     root.appendChild(ab);
@@ -154,7 +156,7 @@ window.NV_LEAD_API = window.NV_LEAD_API || { url: '', key: '' };
 
   // 다른 버튼에서 열기: href="#quick-apply" · "#quick-apply=프로그램" · data-quick-apply="프로그램"
   function fromHash(h) { var m = /^#quick-apply(?:=(.*))?$/.exec(h || ''); if (!m) return null; try { return decodeURIComponent(m[1] || ''); } catch (e) { return m[1] || ''; } }
-  if (F.cats.length) {
+  if (F.cats.length && LEAD_OK) {
     d.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a[href*="#quick-apply"],[data-quick-apply]') : null;
       if (!a || root.contains(a)) return;
@@ -165,7 +167,7 @@ window.NV_LEAD_API = window.NV_LEAD_API || { url: '', key: '' };
     var h0 = fromHash(location.hash); if (h0 !== null) setTimeout(function () { showForm(h0); }, 300);
     window.addEventListener('hashchange', function () { var h = fromHash(location.hash); if (h !== null) showForm(h); });
   }
-  window.NVQuickApply = function (n) { if (F.cats.length) showForm(n || ''); };
+  window.NVQuickApply = function (n) { if (F.cats.length && LEAD_OK) showForm(n || ''); };
 
   // ── 위치: 하단 고정 바가 오른쪽 아래를 가리면 그 위로 / TOP 은 내려왔을 때만 ──
   var BARS = '.nv-application-dock,.nv-sticky.is-on,.nv-kakao-contact,[data-nv-bottom-bar]';
