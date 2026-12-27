@@ -94,7 +94,7 @@
   padding-top: 20px;
 }
 #navi-insight-landing .reading-notes h3 { margin: 14px 0 0; }
-#navi-insight-landing .apply-steps { margin: 0; padding-left: 1.5em; color: #dce0e6; }
+#navi-insight-landing .apply-steps { margin: 0; padding-left: 1.5em; color: inherit; /* 밝은 신청 구역에서 #dce0e6 은 대비 1.27:1로 안 읽힘 — 구역 글자색(#171717)을 따름 */ }
 #navi-insight-landing .apply-steps li::marker { color: var(--gold); font: 700 1rem Georgia, serif; }
 #navi-insight-landing .heartful-steps { list-style: none; padding: 0; margin: 0; }
 #navi-insight-landing .heartful-steps > li { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.94fr); align-items: center; gap: clamp(32px,7vw,100px); padding-block: clamp(36px,5vw,72px); border-top: 1px solid #e4c59140; }
