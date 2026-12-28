@@ -23,33 +23,6 @@
       }
     }
   }
-  const root = document.querySelector('[data-book-chooser]');
-  if (!root) return;
-  const selected = root.querySelector('[data-selected-topic]');
-  const message = root.querySelector('[data-context-message]');
-  const result = root.querySelector('[data-choice-result]');
-  const status = root.querySelector('[data-copy-status]');
-  const progress = root.querySelector('[data-choice-progress]');
-  root.querySelectorAll('[data-book-topic]').forEach(button => {
-    button.addEventListener('click', () => {
-      root.querySelectorAll('[data-book-topic]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-      const name = button.dataset.bookTopic;
-      selected.textContent = name;
-      message.textContent = `책추남 북살롱 — ${name} 분야에 관심이 있습니다. 다음 시즌의 과정명·참가비·일정·지원 방법을 알려주세요.`;
-      result.hidden = false;
-      status.textContent = '';
-      if (progress) progress.textContent = `${name} 주제를 골랐습니다. 아래 문의 문장을 확인해 주세요.`;
-    });
-  });
-  root.querySelector('[data-copy-context]').addEventListener('click', async () => {
-    try {
-      if (!navigator.clipboard?.writeText) throw new Error('clipboard unavailable');
-      await navigator.clipboard.writeText(message.textContent);
-      status.textContent = '문의 문장을 복사했습니다. 공식 채널을 열어 붙여넣어 주세요.';
-    } catch {
-      status.textContent = '자동 복사를 사용할 수 없습니다. 위 문의 문장을 선택해 직접 복사해 주세요.';
-    }
-  });
 })();
 
 /* V6: one shared course picker; no storage, tracking or submission. */
