@@ -1,5 +1,5 @@
-/*! NAVISCHOOL landing 03d122ab */
-(function(){var CFG={"u":"https://uhsinochulfxhopbsmjp.supabase.co","k":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVoc2lub2NodWxmeGhvcGJzbWpwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyOTExNzQsImV4cCI6MjExMDg2NzE3NH0.ozK_kByLTMvr5RgtBOXQle8QNt9qaXwCYpy5P1FLcnY"};
+/*! NAVISCHOOL landing c2961b5d */
+(function(){var CFG={"u":"https://uahdpwxwzxixekybrjwo.supabase.co","k":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVhaGRwd3h3enhpeGVreWJyandvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0MDQ5NjIsImV4cCI6MjExMzk4MDk2Mn0.CxoVHKOt7VIe5TeySgwnj_Z3lBvFm-Xf7p2o1a_DunA"};
 var R=document.getElementById('nvLand');if(!R)return;var W=window,D=document;
 var bar=R.querySelector('.nl-progress span'),art=R.querySelector('.nl-art'),apply=R.querySelector('#apply'),fl=R.querySelector('.nl-float'),seen=false;
 function tick(){if(art&&bar){var r=art.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-W.innerHeight)));bar.style.transform='scaleX('+p.toFixed(4)+')'}if(fl){var on=W.scrollY>320&&!seen;fl.classList.toggle('is-on',on);fl.setAttribute('aria-hidden',on?'false':'true');fl.tabIndex=on?0:-1}}
