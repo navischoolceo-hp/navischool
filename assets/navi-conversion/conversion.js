@@ -15,8 +15,7 @@
       if (qualification) {
         qualification.replaceChildren();
         const price = document.createElement('strong');
-        const amount = landing.querySelector('[data-package-apply] [data-offer-field="lifechanger.priceText"]');
-        price.textContent = '라이프 체인저 7회 + 무의식 인사이트 1회 · ' + (amount ? amount.textContent : '참가비 안내 예정');
+        price.textContent = '라이프 체인저 7회 + 무의식 인사이트 1회';
         const note = document.createElement('span');
         note.textContent = '이 코칭은 전체 구성에 포함됩니다. 단독 참가비를 추가 결제하는 안내가 아닙니다.';
         qualification.append(price, note);
